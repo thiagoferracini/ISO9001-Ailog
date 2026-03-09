@@ -3,121 +3,146 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SGQ Digital | Ailog</title>
+    <title>SGQ Digital | Ailog Tecnologia</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .page { display: none; }
+        .active-page { display: block; }
+        .nav-link-active { background-color: #1e293b; border-left: 4px solid #3b82f6; }
+    </style>
 </head>
-<body class="bg-gray-50 font-sans">
+<body class="bg-gray-100 font-sans text-gray-800">
 
-    <div class="flex h-screen">
-        <aside class="w-64 bg-slate-900 text-white p-6 hidden md:block">
-            <h1 class="text-xl font-bold mb-10 text-blue-400">SGQ Digital</h1>
-            <nav class="space-y-4">
-                <a href="#" class="block p-3 rounded bg-slate-800"><i class="fas fa-chart-line mr-2"></i> Dashboard</a>
-                <a href="#" class="block p-3 rounded hover:bg-slate-800"><i class="fas fa-sync mr-2"></i> Processos</a>
-                <a href="#" class="block p-3 rounded hover:bg-slate-800"><i class="fas fa-exclamation-triangle mr-2"></i> Não Conformidades</a>
-                <a href="#" class="block p-3 rounded hover:bg-slate-800"><i class="fas fa-shield-alt mr-2"></i> Riscos</a>
+    <div class="flex h-screen overflow-hidden">
+        <aside class="w-72 bg-slate-900 text-white flex flex-col shadow-xl">
+            <div class="p-6">
+                <h1 class="text-xl font-bold text-blue-400 tracking-tight">AILOG <span class="text-white">QUALITY</span></h1>
+                <p class="text-xs text-slate-400 mt-1">Painel SGQP 2026</p>
+            </div>
+            
+            <nav class="flex-1 px-4 space-y-2">
+                <button onclick="showPage('dashboard', this)" class="nav-btn w-full flex items-center p-3 rounded-lg hover:bg-slate-800 transition nav-link-active">
+                    <i class="fas fa-chart-pie w-6 text-blue-400"></i> <span class="ml-3">Dashboard</span>
+                </button>
+                <button onclick="showPage('processos', this)" class="nav-btn w-full flex items-center p-3 rounded-lg hover:bg-slate-800 transition">
+                    <i class="fas fa-project-diagram w-6 text-emerald-400"></i> <span class="ml-3">Processos (RNF)</span>
+                </button>
+                <button onclick="showPage('nc', this)" class="nav-btn w-full flex items-center p-3 rounded-lg hover:bg-slate-800 transition">
+                    <i class="fas fa-clipboard-check w-6 text-red-400"></i> <span class="ml-3">Não Conformidades</span>
+                </button>
+                <button onclick="showPage('riscos', this)" class="nav-btn w-full flex items-center p-3 rounded-lg hover:bg-slate-800 transition">
+                    <i class="fas fa-shield-virus w-6 text-yellow-400"></i> <span class="ml-3">Riscos e Oportunidades</span>
+                </button>
             </nav>
+
+            <div class="p-6 border-t border-slate-800 text-xs text-slate-500">
+                Responsável: Thiago Ferracini
+            </div>
         </aside>
 
-        <main class="flex-1 p-8 overflow-y-auto">
-            <header class="flex justify-between items-center mb-8">
-                <h2 class="text-2xl font-bold text-gray-800">Painel de Qualidade</h2>
-                <button onclick="abrirModalNC()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
-                    + Nova Não Conformidade
-                </button>
-            </header>
+        <main class="flex-1 overflow-y-auto">
+            
+            <section id="dashboard" class="page active-page p-8">
+                <h2 class="text-2xl font-bold mb-6">Visão Geral da Qualidade</h2>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                    <div class="bg-white p-5 rounded-xl shadow-sm border-l-4 border-blue-500">
+                        <p class="text-gray-500 text-sm">Escopo SGQ</p>
+                        <p class="text-lg font-bold">Logística & RNF</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl shadow-sm border-l-4 border-emerald-500">
+                        <p class="text-gray-500 text-sm">Meta de Recolha</p>
+                        <p class="text-lg font-bold">90% Mínimo</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl shadow-sm border-l-4 border-red-500">
+                        <p class="text-gray-500 text-sm">NCs em Aberto</p>
+                        <p class="text-lg font-bold">Pendente Sync</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl shadow-sm border-l-4 border-yellow-500">
+                        <p class="text-gray-500 text-sm">Riscos Críticos</p>
+                        <p class="text-lg font-bold">02 Ativos</p>
+                    </div>
+                </div>
+                
+                <div class="mt-8 bg-white p-6 rounded-xl shadow-sm">
+                    <h3 class="font-bold mb-4">Política da Qualidade Ailog</h3>
+                    <p class="text-gray-600 text-sm italic italic">"Ailog Tecnologia está empenhada em melhorar constantemente e fornecer uma plataforma logística que atenda às necessidades dos nossos clientes..."</p>
+                </div>
+            </section>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-                <div class="bg-white p-6 rounded-xl shadow-sm border-t-4 border-blue-500">
-                    <p class="text-sm text-gray-500 font-medium">Processos Mapeados</p>
-                    <p class="text-3xl font-bold text-gray-800" id="count-processos">12</p>
+            <section id="processos" class="page p-8">
+                <h2 class="text-2xl font-bold mb-6">Mapeamento de Processos: RNF</h2>
+                <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+                    <table class="w-full text-left border-collapse">
+                        <thead class="bg-slate-100 text-gray-700 text-sm uppercase">
+                            <tr>
+                                <th class="p-4">Atividade Principal</th>
+                                <th class="p-4">Entradas</th>
+                                <th class="p-4">Saídas</th>
+                                <th class="p-4">Recursos</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y text-sm">
+                            <tr>
+                                <td class="p-4 font-medium">Coleta de Notas</td>
+                                <td class="p-4">Transações Efetuadas</td>
+                                <td class="p-4">Notas Fiscais (Mod 55)</td>
+                                <td class="p-4">Computador / ERP Now</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium">Verificação / Registro</td>
+                                <td class="p-4">Ferramentas de Operação</td>
+                                <td class="p-4">Relatórios / Conciliação</td>
+                                <td class="p-4">Mão de Obra Especializada</td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
-                <div class="bg-white p-6 rounded-xl shadow-sm border-t-4 border-red-500">
-                    <p class="text-sm text-gray-500 font-medium">NCs em Aberto</p>
-                    <p class="text-3xl font-bold text-gray-800" id="count-nc">04</p>
-                </div>
-                <div class="bg-white p-6 rounded-xl shadow-sm border-t-4 border-yellow-500">
-                    <p class="text-sm text-gray-500 font-medium">Riscos Críticos</p>
-                    <p class="text-3xl font-bold text-gray-800" id="count-riscos">02</p>
-                </div>
-            </div>
+            </section>
 
-            <div class="bg-white p-6 rounded-xl shadow-sm mb-10">
-                <h3 class="text-lg font-semibold mb-4 text-gray-700">Desempenho de Processos</h3>
-                <canvas id="qualityChart" height="100"></canvas>
-            </div>
+            <section id="nc" class="page p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold">Relatórios de Não Conformidade (RNC)</h2>
+                    <button class="bg-red-600 text-white px-4 py-2 rounded-lg text-sm"><i class="fas fa-plus mr-2"></i>Nova RNC</button>
+                </div>
+                <div class="bg-white p-4 rounded-xl shadow-sm text-center py-10">
+                    <i class="fas fa-database text-gray-300 text-4xl mb-3"></i>
+                    <p class="text-gray-500">Aguardando conexão com Google Sheets para listar RNCs de 2025.</p>
+                </div>
+            </section>
+
+            <section id="riscos" class="page p-8">
+                <h2 class="text-2xl font-bold mb-6">Gestão de Riscos e Oportunidades</h2>
+                <div class="bg-white p-6 rounded-xl shadow-sm">
+                    <div class="border-l-4 border-yellow-500 bg-yellow-50 p-4 mb-4">
+                        <p class="font-bold text-yellow-800">Risco: Cibersegurança / LGPD</p>
+                        <p class="text-sm text-yellow-700">Ameaça de vazamento de dados sensíveis nas operações financeiras.</p>
+                    </div>
+                    <div class="border-l-4 border-blue-500 bg-blue-50 p-4">
+                        <p class="font-bold text-blue-800">Oportunidade: Expansão Pagamentos Digitais</p>
+                        <p class="text-sm text-blue-700">Ampliação de receita recorrente via Pix Indireto e CIOT.</p>
+                    </div>
+                </div>
+            </section>
+
         </main>
     </div>
 
-    <div id="modalNC" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center">
-        <div class="bg-white p-8 rounded-xl w-full max-w-md">
-            <h3 class="text-xl font-bold mb-4">Registrar Não Conformidade</h3>
-            <form id="formNC" class="space-y-4">
-                <div>
-                    <label class="block text-sm font-medium text-gray-700">Processo Relacionado</label>
-                    <select id="nc-processo" class="w-full border p-2 rounded mt-1">
-                        <option>Recolha de Notas (RNF)</option>
-                        <option>Comercial</option>
-                        <option>Desenvolvimento</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700">Descrição</label>
-                    <textarea id="nc-descricao" class="w-full border p-2 rounded mt-1" rows="3"></textarea>
-                </div>
-                <div class="flex justify-end space-x-3">
-                    <button type="button" onclick="fecharModalNC()" class="px-4 py-2 text-gray-600">Cancelar</button>
-                    <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded">Salvar na Planilha</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
     <script>
-        // Configuração do Gráfico
-        const ctx = document.getElementById('qualityChart').getContext('2d');
-        new Chart(ctx, {
-            type: 'line',
-            data: {
-                labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai'],
-                datasets: [{
-                    label: 'Conformidade %',
-                    data: [95, 92, 98, 94, 97],
-                    borderColor: '#2563eb',
-                    tension: 0.4
-                }]
-            }
-        });
+        // FUNÇÃO DE NAVEGAÇÃO (SPA)
+        function showPage(pageId, element) {
+            // 1. Esconder todas as páginas
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(p => p.classList.remove('active-page'));
 
-        // Funções de Modal
-        function abrirModalNC() { document.getElementById('modalNC').classList.remove('hidden'); }
-        function fecharModalNC() { document.getElementById('modalNC').classList.add('hidden'); }
+            // 2. Mostrar a página selecionada
+            document.getElementById(pageId).classList.add('active-page');
 
-        // Envio de Dados para Google Sheets
-        document.getElementById('formNC').onsubmit = async (e) => {
-            e.preventDefault();
-            const webhookUrl = 'https://script.google.com/macros/s/AKfycbwkbOSlXyB8-QYYnlqhlQu9hWPLSQ_fuxl7YoPUHfBMIKqIoC1GVI3GU1w3IbKGTHPmYg/exec';
-            
-            const payload = {
-                aba: 'nc',
-                valores: [
-                    new Date().toLocaleDateString(),
-                    document.getElementById('nc-processo').value,
-                    document.getElementById('nc-descricao').value,
-                    'Aberto'
-                ]
-            };
-
-            await fetch(webhookUrl, {
-                method: 'POST',
-                body: JSON.stringify(payload)
-            });
-
-            alert('Registrado com sucesso!');
-            fecharModalNC();
-        };
+            // 3. Atualizar estilo do botão na barra lateral
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => btn.classList.remove('nav-link-active'));
+            element.classList.add('nav-link-active');
+        }
     </script>
 </body>
 </html>
